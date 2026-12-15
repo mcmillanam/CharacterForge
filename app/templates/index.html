@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CharacterForge</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='app.js') }}">
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <h1>⚔ CharacterForge</h1>
+        <p>Forge your character. Begin your adventure.</p>
+        <span id="server-status">Checking server...</span>
+    </header>
+
+    <main>
+
+        <section class="dashboard">
+
+            <div class="stat-box">
+                <h3>Total Characters</h3>
+                <span id="total-characters">0</span>
+            </div>
+
+            <div class="stat-box">
+                <h3>Average Level</h3>
+                <span id="average-level">0</span>
+            </div>
+
+            <div class="stat-box">
+                <h3>Highest Level</h3>
+                <span id="highest-level">0</span>
+            </div>
+
+        </section>
+
+        <p id="message" role="status" aria-live="polite" hidden></p>
+
+        <section class="panel">
+
+            <h2 id="form-title">Create Character</h2>
+
+            <form id="character-form">
+
+                <div class="form-grid">
+
+                    <label>
+                        Character Name
+                        <input type="text" name="name"
+                               maxlength="100" required>
+                    </label>
+
+                    <label>
+                        Race
+                        <select name="race" required>
+                            <option>Human</option>
+                            <option>Elf</option>
+                            <option>Dwarf</option>
+                            <option>Orc</option>
+                            <option>Dragonborn</option>
+                            <option>Tiefling</option>
+                            <option>Halfling</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Class
+                        <select name="character_class" required>
+                            <option>Warrior</option>
+                            <option>Mage</option>
+                            <option>Ranger</option>
+                            <option>Rogue</option>
+                            <option>Paladin</option>
+                            <option>Cleric</option>
+                            <option>Necromancer</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Level
+                        <input type="number" name="level"
+                               min="1" max="1000000" value="1" required>
+                    </label>
+
+                    <label>
+                        Health (HP)
+                        <input type="number" name="health"
+                               min="0" max="1000000" value="100" required>
+                    </label>
+
+                    <label>
+                        Mana (MP)
+                        <input type="number" name="mana"
+                               min="0" max="1000000" value="50" required>
+                    </label>
+
+                    <label>
+                        Strength
+                        <input type="number" name="strength"
+                               min="0" max="1000000" value="10" required>
+                    </label>
+
+                    <label>
+                        Dexterity
+                        <input type="number" name="dexterity"
+                               min="0" max="1000000" value="10" required>
+                    </label>
+
+                    <label>
+                        Intelligence
+                        <input type="number" name="intelligence"
+                               min="0" max="1000000" value="10" required>
+                    </label>
+
+                </div>
+
+                <div class="actions">
+                    <button type="submit" id="submit-button">
+                        Create Character
+                    </button>
+
+                    <button type="button" id="cancel-button"
+                            class="secondary" hidden>
+                        Cancel Edit
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Your Characters</h2>
+
+            <div id="character-list" class="character-grid">
+                Loading characters...
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        CharacterForge | SDI 4213-980 DevOps Final Project
+    </footer>
+
+</body>
+</html>

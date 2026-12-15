@@ -1,0 +1,52 @@
+# Git files
+.git/
+.gitignore
+.github/
+
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
+# Environment variables and secrets
+.env
+.env.*
+**/secret.yaml
+
+# Testing and linting
+tests/
+pytest.ini
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+requirements-dev.txt
+
+# Documentation and evidence
+evidence/
+README.md
+REPORT.md
+
+# Infrastructure
+k8s/
+infrastructure/
+docker-compose.yml
+
+# IDE files
+.vscode/
+.idea/
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs and build artifacts
+*.log
+build/
+dist/
+*.egg-info/
