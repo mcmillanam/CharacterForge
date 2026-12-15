@@ -275,7 +275,7 @@ def level_up(character_id):
             """
             UPDATE characters
             SET
-                level = level + 2,
+                level = level + 1,
                 health = health + 10,
                 mana = mana + 5,
                 strength = strength + 2,
