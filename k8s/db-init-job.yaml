@@ -1,0 +1,45 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: characterforge-db-init
+  namespace: characterforge
+spec:
+  backoffLimit: 3
+
+  template:
+    metadata:
+      labels:
+        app: characterforge-db-init
+
+    spec:
+      restartPolicy: Never
+
+      containers:
+        - name: db-init
+          image: ghcr.io/mcmillanam/characterforge:sha-7db2b336febef64e9da4ccd2b67a4f99ec9fd606
+          imagePullPolicy: IfNotPresent
+
+          command:
+            - python
+            - -m
+            - app.db
+
+          envFrom:
+            - configMapRef:
+                name: characterforge-config
+            - secretRef:
+                name: characterforge-secret
+
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            allowPrivilegeEscalation: false
+
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
