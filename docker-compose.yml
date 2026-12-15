@@ -1,6 +1,6 @@
 services:
   app:
-    image: characterforge:v1.0.0
+    image: characterforge:v1.0.1
     build:
       context: .
       dockerfile: Dockerfile

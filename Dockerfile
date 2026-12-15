@@ -11,10 +11,18 @@ RUN python -m venv /opt/venv
 
 ENV PATH="/opt/venv/bin:$PATH"
 
+# Upgrade pip to address bundled certifi vulnerability
+RUN python -m pip install --no-cache-dir --upgrade pip==26.3.1
+
 # Install production dependencies only
 COPY requirements.txt .
 
-RUN pip install --no-cache-dir -r requirements.txt
+RUN python -m pip install \
+    --no-cache-dir \
+    --index-url https://pypi.org/simple/ \
+    --timeout 120 \
+    --retries 5 \
+    -r requirements.txt
 
 
 # ==========================================
@@ -22,6 +30,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 # ==========================================
 
 FROM python:3.14.7-slim AS runtime
+
+# Upgrade pip in the base runtime environment
+RUN python -m pip install --no-cache-dir --upgrade pip==26.3.1
 
 # Configure Python and the application
 ENV PYTHONDONTWRITEBYTECODE=1 \
